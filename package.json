@@ -1,7 +1,7 @@
 {
 	"name": "gde-contributions",
 	"description": "Log your GDE Contributions to Advocu with the ease of a command line CLI",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"license": "MIT",
 	"type": "module",
 	"bin": {
