@@ -9,7 +9,7 @@ Log your Google Developer Expert (GDE) Contributions to Advocu with the ease of 
 
 <br>
 
-[![DOWNLOADS](https://img.shields.io/npm/dt/gde-contributions?style=for-the-badge&label=Downloads&colorA=191D20&colorB=268637)](https://www.npmjs.com/package/gde-contributions) [![Learn Node.js CLI Automation](https://img.shields.io/badge/-NodeCLI.com%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=268637)](https://nodecli.com/?utm_source=GitHubFOSS) [![Follow @_ahmadawais on X](https://img.shields.io/badge/FOLLOW%20@_ahmadawais%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=268637)](https://x.com/_ahmadawais/)
+[![DOWNLOADS](https://img.shields.io/npm/dt/gde-contributions?style=for-the-badge&label=Downloads&colorA=191D20&colorB=4286F4)](https://www.npmjs.com/package/gde-contributions) [![Learn Node.js CLI Automation](https://img.shields.io/badge/-NodeCLI.com%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=0B9D58)](https://nodecli.com/?utm_source=GitHubFOSS) [![Follow @_ahmadawais on X](https://img.shields.io/badge/FOLLOW%20@_ahmadawais%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=F2B400)](https://x.com/_ahmadawais/)
 
 </h4>
 
