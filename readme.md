@@ -1,6 +1,6 @@
 <h4 align="center">
     <a href="https://nodecli.com/?utm_source=FOSS&utm_medium=FOSS&utm_campaign=gde-contributions">
-        <img src="https://raw.githubusercontent.com/ahmadawais/gde-contributions/main/image.png" alt="gde-contributions" />
+        <img src="https://github.com/ahmadawais/gde-contributions/blob/main/image.png?raw=true" alt="gde-contributions" />
 </a>
 <br>
 <br>
