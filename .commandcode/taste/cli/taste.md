@@ -13,9 +13,7 @@
 - Start projects with version 0.0.1 instead of 1.0.0. Confidence: 0.85
 - Version command should output only the version number with no ASCII art, banner, or additional information. Confidence: 0.90
 - Read CLI version from package.json instead of hardcoding it in the source code. Confidence: 0.75
-- Implement authentication/login as a CLI command (e.g., 'login') rather than as an npm script. Confidence: 0.75
 - For CLI login commands: explain steps first, ask permission to open browser, then prompt for input - don't open browser automatically without asking. Confidence: 0.75
-- For CLI authentication token capture: instruct users to right-click network request and "Copy as cURL", then parse the cURL command to extract token and other credentials automatically. Confidence: 0.70
 - When storing credentials in CLI tools, inform users where the token and credentials will be stored for transparency. Confidence: 0.70
 - For CLI authentication flows: guide users step-by-step (e.g., tell them to visit URL and login, wait for confirmation, then proceed with next steps) rather than running everything automatically. Confidence: 0.80
 - Use clack UI components (boxes/panels) for displaying instructions instead of plain console.log with chalk colors. Confidence: 0.75
