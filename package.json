@@ -1,0 +1,49 @@
+{
+	"name": "gde-contributions",
+	"description": "Log your GDE Contributions to Advocu with the ease of a command line CLI",
+	"version": "0.0.1",
+	"license": "MIT",
+	"type": "module",
+	"bin": {
+		"gde-contributions": "dist/index.js",
+		"gdec": "dist/index.js"
+	},
+	"author": {
+		"name": "Ahmad Awais",
+		"email": "me@AhmadAwais.com",
+		"url": "https://twitter.com/_AhmadAwais/"
+	},
+	"keywords": [
+		"gde-contributions",
+		"Ahmad Awais",
+		"gde",
+		"advocu",
+		"google-developer-expert"
+	],
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"dev": "tsup --watch",
+		"build": "tsup",
+		"test": "vitest --run",
+		"test:watch": "vitest",
+		"format": "prettier --write \"./**/*.{ts,js,json}\""
+	},
+	"dependencies": {
+		"@clack/prompts": "^0.7.0",
+		"chalk": "^5.3.0",
+		"cli-check-node": "^1.3.4",
+		"commander": "^11.1.0",
+		"conf": "^12.0.0",
+		"open": "^9.1.0",
+		"ora": "^8.0.1"
+	},
+	"devDependencies": {
+		"@types/node": "^20.10.6",
+		"prettier": "^3.1.1",
+		"tsup": "^8.0.1",
+		"typescript": "^5.3.3",
+		"vitest": "^1.1.0"
+	}
+}

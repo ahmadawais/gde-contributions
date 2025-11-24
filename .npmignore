@@ -1,0 +1,7 @@
+src
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+.prettierrc.json
+*.log
+.DS_Store
