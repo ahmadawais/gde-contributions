@@ -9,6 +9,7 @@
 - Check for existing CLI name conflicts before running npm link. Confidence: 0.95
 - Organize CLI commands in a dedicated commands folder with each module separated. Confidence: 0.95
 - Include a small 150px ASCII art welcome banner displaying the CLI name. Confidence: 0.95
+- For ASCII art banners: use block letter style with Google brand colors (blue #4285F4, green #0F9D58, yellow #F4B400) when working on Google-related projects. Confidence: 0.70
 - Use lowercase flags for version and help commands (-v, --version, -h, --help). Confidence: 0.85
 - Start projects with version 0.0.1 instead of 1.0.0. Confidence: 0.85
 - Version command should output only the version number with no ASCII art, banner, or additional information. Confidence: 0.90

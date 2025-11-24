@@ -1,6 +1,19 @@
-# GDE Contributions CLI
+<h4 align="center">
+    <a href="https://nodecli.com/?utm_source=FOSS&utm_medium=FOSS&utm_campaign=gde-contributions">
+        <img src="https://raw.githubusercontent.com/ahmadawais/gde-contributions/main/image.png" alt="gde-contributions" />
+</a>
+<br>
+<br>
 
-> Log your Google Developer Expert (GDE) Contributions to Advocu with the ease of a command line CLI
+Log your Google Developer Expert (GDE) Contributions to Advocu with the ease of a command line CLI.
+
+<br>
+
+[![DOWNLOADS](https://img.shields.io/npm/dt/gde-contributions?style=for-the-badge&label=Downloads&colorA=191D20&colorB=268637)](https://www.npmjs.com/package/gde-contributions) [![Learn Node.js CLI Automation](https://img.shields.io/badge/-NodeCLI.com%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=268637)](https://nodecli.com/?utm_source=GitHubFOSS) [![Follow @_ahmadawais on X](https://img.shields.io/badge/FOLLOW%20@_ahmadawais%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=268637)](https://x.com/_ahmadawais/)
+
+</h4>
+
+<br>
 
 ## Features
 

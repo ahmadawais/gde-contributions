@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {
   banner
-} from "./chunk-C6NHGT7N.js";
+} from "./chunk-HRHXNEZH.js";
 
 // src/commands/add.ts
 import * as clack2 from "@clack/prompts";
@@ -1685,4 +1685,4 @@ async function collectStoryData(options, isInteractive) {
 export {
   add
 };
-//# sourceMappingURL=add-E6EOYHME.js.map
+//# sourceMappingURL=add-F4RVJDNN.js.map

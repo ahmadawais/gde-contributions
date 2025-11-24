@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {
   banner
-} from "./chunk-C6NHGT7N.js";
+} from "./chunk-HRHXNEZH.js";
 
 // src/commands/remove.ts
 import * as clack from "@clack/prompts";
@@ -28,4 +28,4 @@ var remove = async (options) => {
 export {
   remove
 };
-//# sourceMappingURL=remove-HNBO5TZ7.js.map
+//# sourceMappingURL=remove-YTIT7XMW.js.map
