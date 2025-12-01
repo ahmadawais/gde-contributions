@@ -31,6 +31,7 @@ program
 	.option('-c, --content-type <contentType>', 'content type (for content-creation)')
 	.option('-e, --event-format <eventFormat>', 'event format (Virtual, In-Person, Hybrid)')
 	.option('-C, --country <country>', 'country (for in-person/hybrid events)')
+	.option('-Y, --city <city>', 'city (for in-person/hybrid events)')
 	.option('-i, --in-person-attendees <number>', 'in-person attendees', parseInt)
 	.option('-a, --attendees <number>', 'total attendees', parseInt)
 	.option('-r, --readers <number>', 'number of readers', parseInt)
@@ -56,6 +57,32 @@ program
 	.action(async (options) => {
 		const { remove } = await import('./commands/remove.js');
 		await remove(options);
+	});
+
+program
+	.command('login')
+	.alias('l')
+	.description('Login to Advocu (set or update your access token)')
+	.action(async () => {
+		const { login } = await import('./commands/login.js');
+		await login();
+	});
+
+program
+	.command('logout')
+	.description('Logout from Advocu (remove your saved token)')
+	.action(async () => {
+		const { logout } = await import('./commands/logout.js');
+		await logout();
+	});
+
+program
+	.command('config')
+	.alias('c')
+	.description('Open the config file')
+	.action(async () => {
+		const { configCmd } = await import('./commands/config.js');
+		await configCmd();
 	});
 
 if (process.argv.length === 2) {

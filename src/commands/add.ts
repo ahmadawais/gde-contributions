@@ -41,7 +41,7 @@ const CONTENT_TYPES: ContentType[] = [
 
 const EVENT_FORMATS: EventFormat[] = ['Virtual', 'In-Person', 'Hybrid'];
 
-const PRODUCT_FEEDBACK_TYPES: ProductFeedbackContentType[] = ['Bug Report', 'Feature Request'];
+const PRODUCT_FEEDBACK_TYPES: ProductFeedbackContentType[] = ['Early access program', 'Product feedback session'];
 
 const INTERACTION_FORMATS: InteractionFormat[] = [
 	'Virtual',
@@ -363,6 +363,7 @@ async function collectPublicSpeakingData(
 	let eventFormat = options.eventFormat;
 	let attendees = options.attendees;
 	let country = options.country;
+	let city = options.city;
 	let inPersonAttendees = options.inPersonAttendees;
 	let tags = options.tags;
 	let additionalInfo = options.additionalInfo;
@@ -455,6 +456,20 @@ async function collectPublicSpeakingData(
 			}
 
 			country = countryInput as Country;
+
+			const cityInput = await clack.text({
+				message: 'City',
+				validate: (value) => {
+					if (!value) return 'City is required for in-person events';
+				}
+			});
+
+			if (clack.isCancel(cityInput)) {
+				clack.cancel('Operation cancelled.');
+				process.exit(0);
+			}
+
+			city = cityInput as string;
 
 			const inPersonInput = await clack.text({
 				message: 'In-person attendees (optional)',
@@ -560,6 +575,7 @@ async function collectPublicSpeakingData(
 	};
 
 	if (country) data.country = country;
+	if (city) data.city = city;
 	if (inPersonAttendees !== undefined) data.inPersonAttendees = inPersonAttendees;
 	if (tags && tags.length > 0) data.tags = tags;
 	if (additionalInfo) data.additionalInfo = additionalInfo;
@@ -579,6 +595,7 @@ async function collectWorkshopData(
 	let eventFormat = options.eventFormat;
 	let attendees = options.attendees;
 	let country = options.country;
+	let city = options.city;
 	let inPersonAttendees = options.inPersonAttendees;
 	let tags = options.tags;
 	let additionalInfo = options.additionalInfo;
@@ -671,6 +688,20 @@ async function collectWorkshopData(
 			}
 
 			country = countryInput as Country;
+
+			const cityInput = await clack.text({
+				message: 'City',
+				validate: (value) => {
+					if (!value) return 'City is required for in-person events';
+				}
+			});
+
+			if (clack.isCancel(cityInput)) {
+				clack.cancel('Operation cancelled.');
+				process.exit(0);
+			}
+
+			city = cityInput as string;
 
 			const inPersonInput = await clack.text({
 				message: 'In-person attendees (optional)',
@@ -776,6 +807,7 @@ async function collectWorkshopData(
 	};
 
 	if (country) data.country = country;
+	if (city) data.city = city;
 	if (inPersonAttendees !== undefined) data.inPersonAttendees = inPersonAttendees;
 	if (tags && tags.length > 0) data.tags = tags;
 	if (additionalInfo) data.additionalInfo = additionalInfo;
@@ -795,6 +827,7 @@ async function collectMentoringData(
 	let eventFormat = options.eventFormat;
 	let attendees = options.attendees;
 	let country = options.country;
+	let city = options.city;
 	let inPersonAttendees = options.inPersonAttendees;
 	let tags = options.tags;
 	let additionalInfo = options.additionalInfo;
@@ -887,6 +920,20 @@ async function collectMentoringData(
 			}
 
 			country = countryInput as Country;
+
+			const cityInput = await clack.text({
+				message: 'City',
+				validate: (value) => {
+					if (!value) return 'City is required for in-person events';
+				}
+			});
+
+			if (clack.isCancel(cityInput)) {
+				clack.cancel('Operation cancelled.');
+				process.exit(0);
+			}
+
+			city = cityInput as string;
 
 			const inPersonInput = await clack.text({
 				message: 'In-person attendees (optional)',
@@ -992,6 +1039,7 @@ async function collectMentoringData(
 	};
 
 	if (country) data.country = country;
+	if (city) data.city = city;
 	if (inPersonAttendees !== undefined) data.inPersonAttendees = inPersonAttendees;
 	if (tags && tags.length > 0) data.tags = tags;
 	if (additionalInfo) data.additionalInfo = additionalInfo;

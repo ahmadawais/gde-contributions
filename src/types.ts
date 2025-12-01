@@ -74,7 +74,7 @@ export type Country =
 	| 'Mexico'
 	| 'Peru';
 
-export type ProductFeedbackContentType = 'Bug Report' | 'Feature Request';
+export type ProductFeedbackContentType = 'Early access program' | 'Product feedback session';
 
 export type InteractionFormat =
 	| 'Virtual'
@@ -112,6 +112,7 @@ export interface AddOptions {
 	contentType?: string;
 	eventFormat?: EventFormat;
 	country?: Country;
+	city?: string;
 	inPersonAttendees?: number;
 	attendees?: number;
 	readers?: number;
