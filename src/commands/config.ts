@@ -1,10 +1,8 @@
-import Conf from 'conf';
 import open from 'open';
 import * as clack from '@clack/prompts';
 import chalk from 'chalk';
-import { banner } from '../utils/banner.js';
-
-const config = new Conf({ projectName: 'gde-contributions' });
+import { banner } from '../lib/banner.js';
+import { config } from '../lib/store.js';
 
 export const configCmd = async () => {
 	banner();

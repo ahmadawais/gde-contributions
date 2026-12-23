@@ -1,15 +1,13 @@
-import Conf from 'conf';
 import * as clack from '@clack/prompts';
 import chalk from 'chalk';
-import { banner } from '../utils/banner.js';
-
-const config = new Conf({ projectName: 'gde-contributions' });
+import { banner } from '../lib/banner.js';
+import { config, TOKEN_KEY } from '../lib/store.js';
 
 export const logout = async () => {
 	banner();
 	clack.intro(chalk.hex('#EA4335')('LOGOUT FROM ADVOCU'));
 
-	const existingToken = config.get('AdvocuAccessToken') as string | undefined;
+	const existingToken = config.get(TOKEN_KEY) as string | undefined;
 
 	if (!existingToken) {
 		clack.log.warn('You are not logged in.');
@@ -26,6 +24,6 @@ export const logout = async () => {
 		process.exit(0);
 	}
 
-	config.delete('AdvocuAccessToken');
+	config.delete(TOKEN_KEY);
 	clack.outro(chalk.green('Successfully logged out!'));
 };
