@@ -4,18 +4,21 @@
 - Use tsup as the build tool for CLI projects. Confidence: 0.95
 - Use vitest for testing CLI projects. Confidence: 0.95
 - Use commander for CLI command handling. Confidence: 0.95
-- Use clack for interactive user input in CLI projects. Confidence: 0.95
+- Interactive commands use a full-screen TUI; non-interactive output stays script-safe. Confidence: 0.85
 - Use npm link to test CLI tools locally. Confidence: 0.95
-- Check for existing CLI name conflicts before running npm link. Confidence: 0.95
 - Organize CLI commands in a dedicated commands folder with each module separated. Confidence: 0.95
-- Include a small 150px ASCII art welcome banner displaying the CLI name. Confidence: 0.95
-- For ASCII art banners: use block letter style with Google brand colors (blue #4285F4, green #0F9D58, yellow #F4B400) when working on Google-related projects. Confidence: 0.70
+- Include a small ASCII art welcome banner displaying the CLI name. Confidence: 0.95
+- For Google-related projects, use the Google brand colors (#4285F4, #EA4335, #FBBC04, #34A853). Confidence: 0.80
 - Use lowercase flags for version and help commands (-v, --version, -h, --help). Confidence: 0.85
-- Start projects with version 0.0.1 instead of 1.0.0. Confidence: 0.85
-- Version command should output only the version number with no ASCII art, banner, or additional information. Confidence: 0.90
-- Read CLI version from package.json instead of hardcoding it in the source code. Confidence: 0.75
-- For CLI login commands: explain steps first, ask permission to open browser, then prompt for input - don't open browser automatically without asking. Confidence: 0.75
-- When storing credentials in CLI tools, inform users where the token and credentials will be stored for transparency. Confidence: 0.70
-- For CLI authentication flows: guide users step-by-step (e.g., tell them to visit URL and login, wait for confirmation, then proceed with next steps) rather than running everything automatically. Confidence: 0.80
-- Use clack UI components (boxes/panels) for displaying instructions instead of plain console.log with chalk colors. Confidence: 0.75
-- For CLI prompts with optional fields: clearly label them as optional in the message text and keep validation truly optional (not required). Confidence: 0.85
+- Version command should output only the version number. Confidence: 0.90
+- Read CLI version from package.json instead of hardcoding it. Confidence: 0.75
+- Running a CLI with no arguments launches the primary command (e.g. add) instead of printing help. Confidence: 0.90
+- For login: explain the steps, ask before opening the browser, then prompt for the token. Confidence: 0.75
+- Label optional fields as optional and keep their validation optional. Confidence: 0.85
+- Use custom image-based section headings in README files with format [![emoji](image-url)][repo]. Confidence: 0.70
+- README shows real terminal screenshots, not ASCII snapshots. Confidence: 0.85
+- Breaking changes update both the changelog and the README (migration notes). Confidence: 0.85
+- Use Conventional Commits. Confidence: 0.90
+- Changelog and release notes: badge headers, plain list items, no emoji. Confidence: 0.90
+- No ads in docs. Confidence: 0.90
+- Feature lists are one-liners in workflow order. Confidence: 0.85
