@@ -1,0 +1,253 @@
+/* GDE Advocu Bulk Add. Every selector is scoped to our own aab- names. */
+
+.aab-open {
+	margin-left: 8px;
+}
+
+#aab-panel {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	bottom: 16px;
+	z-index: 2147483000;
+	width: 400px;
+	max-width: calc(100vw - 32px);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	box-sizing: border-box;
+	padding: 16px;
+	background: #fff;
+	color: rgba(0, 0, 0, 0.88);
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+	font:
+		14px/1.4 -apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+}
+#aab-panel[hidden] {
+	display: none;
+}
+#aab-panel .aab-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+#aab-panel .aab-x {
+	all: unset;
+	cursor: pointer;
+	font-size: 20px;
+	line-height: 1;
+	padding: 0 4px;
+	color: rgba(0, 0, 0, 0.45);
+}
+#aab-panel .aab-x:hover {
+	color: rgba(0, 0, 0, 0.88);
+}
+#aab-panel .aab-x:disabled {
+	cursor: not-allowed;
+	opacity: 0.3;
+}
+#aab-panel .aab-list {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 140px;
+	resize: vertical;
+	padding: 8px;
+	border: 1px solid #d9d9d9;
+	border-radius: 6px;
+	font:
+		12px/1.5 ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		monospace;
+	color: inherit;
+	background: #fff;
+}
+#aab-panel .aab-list:focus {
+	outline: none;
+	border-color: #4096ff;
+	box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+}
+#aab-panel .aab-force {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	cursor: pointer;
+}
+#aab-panel .aab-counts,
+#aab-panel .aab-summary {
+	margin: 0;
+	font-size: 13px;
+	color: rgba(0, 0, 0, 0.6);
+}
+#aab-panel .aab-summary:empty {
+	display: none;
+}
+#aab-panel .aab-summary {
+	color: rgba(0, 0, 0, 0.88);
+	font-weight: 600;
+}
+#aab-panel .aab-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+#aab-panel .aab-actions [hidden] {
+	display: none;
+}
+#aab-panel .aab-rows {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid #f0f0f0;
+}
+#aab-panel .aab-row {
+	display: grid;
+	grid-template-columns: 72px 60px 1fr;
+	gap: 8px;
+	align-items: start;
+	padding: 6px 0;
+	border-bottom: 1px solid #f0f0f0;
+	font-size: 12px;
+}
+#aab-panel .aab-badge {
+	justify-self: start;
+	padding: 0 6px;
+	border-radius: 4px;
+	background: #f0f0f0;
+	white-space: nowrap;
+}
+#aab-panel .aab-type {
+	color: rgba(0, 0, 0, 0.6);
+}
+#aab-panel .aab-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+#aab-panel .aab-url {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#aab-panel .aab-reason {
+	color: rgba(0, 0, 0, 0.5);
+	overflow-wrap: anywhere;
+}
+#aab-panel .aab-ready .aab-badge {
+	background: #e6f4ff;
+	color: #0958d9;
+}
+#aab-panel .aab-posting .aab-badge {
+	background: #fff7e6;
+	color: #d46b08;
+}
+#aab-panel .aab-posted .aab-badge {
+	background: #f6ffed;
+	color: #389e0d;
+}
+#aab-panel .aab-failed .aab-badge,
+#aab-panel .aab-invalid .aab-badge {
+	background: #fff1f0;
+	color: #cf1322;
+}
+#aab-panel .aab-skipped,
+#aab-panel .aab-duplicate,
+#aab-panel .aab-invalid {
+	opacity: 0.7;
+}
+
+/* Tabs: Bulk add | Drafts */
+#aab-panel .aab-tabs {
+	display: flex;
+	gap: 4px;
+	border-bottom: 1px solid #f0f0f0;
+}
+#aab-panel .aab-tab {
+	all: unset;
+	cursor: pointer;
+	padding: 6px 10px;
+	margin-bottom: -1px;
+	font-size: 13px;
+	color: rgba(0, 0, 0, 0.6);
+	border-bottom: 2px solid transparent;
+}
+#aab-panel .aab-tab[aria-selected='true'] {
+	color: #1677ff;
+	border-bottom-color: #1677ff;
+}
+#aab-panel .aab-tab:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+#aab-panel .aab-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	flex: 1;
+	min-height: 0;
+}
+#aab-panel .aab-pane[hidden] {
+	display: none;
+}
+#aab-panel .aab-numbers {
+	min-height: 64px;
+}
+
+/* Draft rows */
+#aab-panel .aab-draft {
+	grid-template-columns: 20px 1fr auto;
+}
+#aab-panel .aab-draft .aab-type {
+	font-size: 11px;
+}
+#aab-panel .aab-opts {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+}
+#aab-panel .aab-num {
+	width: 170px;
+	padding: 2px 6px;
+	border: 1px solid #d9d9d9;
+	border-radius: 4px;
+	font-size: 12px;
+}
+#aab-panel .aab-img {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	cursor: pointer;
+}
+#aab-panel .aab-reason[hidden] {
+	display: none;
+}
+#aab-panel .aab-off {
+	opacity: 0.5;
+}
+#aab-panel .aab-working .aab-badge {
+	background: #fff7e6;
+	color: #d46b08;
+}
+#aab-panel .aab-submitted .aab-badge {
+	background: #f6ffed;
+	color: #389e0d;
+}
+#aab-panel .aab-needs .aab-badge,
+#aab-panel .aab-missing .aab-badge,
+#aab-panel .aab-check .aab-badge {
+	background: #fffbe6;
+	color: #ad6800;
+}

@@ -1,0 +1,25 @@
+{
+	"manifest_version": 3,
+	"name": "GDE Advocu Bulk Add",
+	"version": "0.2.0",
+	"description": "Post many GitHub repos and YouTube videos to Advocu at once, and submit your Advocu drafts in one go.",
+	"permissions": ["storage"],
+	"host_permissions": [
+		"https://app.advocu.com/*",
+		"https://i.ytimg.com/*",
+		"https://opengraph.githubassets.com/*",
+		"https://*/*"
+	],
+	"background": {
+		"service_worker": "background.js",
+		"type": "module"
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://app.advocu.com/*"],
+			"js": ["urls.js", "drafts.js", "content.js"],
+			"css": ["content.css"],
+			"run_at": "document_idle"
+		}
+	]
+}
