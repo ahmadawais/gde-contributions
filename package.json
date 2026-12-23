@@ -29,7 +29,8 @@
 		"test": "vitest --run",
 		"test:watch": "vitest",
 		"format": "prettier --write \"./**/*.{ts,js,json}\"",
-		"prepublishOnly": "pnpm test && pnpm build"
+		"prepublishOnly": "pnpm test && pnpm build",
+		"screenshots": "bash scripts/screenshots/record.sh"
 	},
 	"dependencies": {
 		"@clack/prompts": "^0.7.0",

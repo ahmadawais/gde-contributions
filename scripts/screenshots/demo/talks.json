@@ -1,0 +1,9 @@
+[
+  { "type": "public-speaking", "title": "Gemini agents at a GDG meetup", "eventFormat": "In-Person", "country": "Pakistan", "city": "Lahore", "attendees": 180, "date": "2026-12-10", "tags": ["AI - Gemini"] },
+  { "type": "content-creation", "title": "Writing an MCP server in TypeScript", "contentType": "Articles", "url": "https://example.com/mcp", "readers": 6400, "date": "2026-12-08", "tags": ["AI - Gemini", "Open Source"] },
+  { "type": "workshop", "title": "Build with AI: Genkit hands-on", "eventFormat": "Virtual", "attendees": 95, "date": "2026-12-03", "tags": ["AI - Genkit"] },
+  { "type": "content-creation", "title": "Video: Gemini CLI in 10 minutes", "contentType": "Videos", "url": "https://example.com/video", "readers": 12000, "date": "2026-11-30" },
+  { "type": "mentoring", "title": "Mentoring a student startup on Firebase", "eventFormat": "Virtual", "attendees": 5, "date": "2026-11-21" },
+  { "type": "stories", "title": "A DevFest speaker I mentored gave their first talk", "significanceType": "Community Leading", "impact": 300 },
+  { "type": "interaction-with-googlers", "title": "Feedback call with the AI Studio team", "format": "Online feedback sessions", "interactionType": "GitHub", "timeSpent": 45, "date": "2026-11-12" }
+]

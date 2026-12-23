@@ -74,3 +74,6 @@ assets/img/.DS_Store
 # Next.js
 .next
 dist
+
+# Screenshot recordings (scripts/screenshots/record.sh)
+.screenshots/

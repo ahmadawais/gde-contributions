@@ -22,3 +22,4 @@
 - Changelog and release notes: badge headers, plain list items, no emoji. Confidence: 0.90
 - No ads in docs. Confidence: 0.90
 - Feature lists are one-liners in workflow order. Confidence: 0.85
+- README screenshots: re-record with `pnpm screenshots` (scripts/screenshots: mock API with fake data, VHS tapes). Never use real data or a real token. Confidence: 0.90
