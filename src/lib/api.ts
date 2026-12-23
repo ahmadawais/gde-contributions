@@ -4,6 +4,9 @@ import type { Data } from './data.js';
 
 export const BASE_URL = 'https://api.advocu.com/personal-api/v1/gde';
 
+/** The API root. GDEC_API_URL points it at a local mock, for tests and screenshots. */
+const apiUrl = () => process.env.GDEC_API_URL || BASE_URL;
+
 /** Advocu allows 60 requests a minute per IP. Stay a little under it. */
 const MIN_GAP_MS = 1100;
 const RETRY_429_MS = 61_000;
@@ -69,7 +72,7 @@ export const createClient = async (opts: { token?: string; fetch?: typeof fetch 
 		if (wait > 0) await sleep(wait);
 		lastCall = Date.now();
 
-		const res = await doFetch(`${BASE_URL}${path}`, {
+		const res = await doFetch(`${apiUrl()}${path}`, {
 			method,
 			headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
 			body: body === undefined ? undefined : JSON.stringify(body)

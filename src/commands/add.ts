@@ -7,6 +7,10 @@ import { blue, DRAFTS_URL, dim, fail, green, printData, yellow } from '../lib/ou
 import { guard, promptMissing } from '../lib/prompts.js';
 import { DRAFT_TYPES, FIELDS, isDraftType, TYPE_LABELS, type DraftType } from '../lib/schema.js';
 import { findDuplicateDraft, saveDraft } from '../lib/store.js';
+import { runForm } from '../ui/add-form.js';
+import { showIntro } from '../ui/effects.js';
+import { logoDepth } from '../ui/logo.js';
+import { canAnimate, supportsUnicode } from '../ui/motion.js';
 
 export interface AddOptions extends Record<string, unknown> {
 	type?: string;
@@ -14,6 +18,7 @@ export interface AddOptions extends Record<string, unknown> {
 	dryRun?: boolean;
 	force?: boolean;
 	interactive?: boolean;
+	animation?: boolean;
 }
 
 export const isInteractive = (opts: { interactive?: boolean }) =>
@@ -27,9 +32,74 @@ const parseJson = (s: string): Data => {
 	}
 };
 
+const typeError = (type: string) => {
+	const hint =
+		type === 'github-repository' || type === 'youtube-video'
+			? ' Advocu adds those through its GitHub and YouTube integrations; the API can only read them.'
+			: '';
+	return `"${type}" is not a draft type. Use one of: ${DRAFT_TYPES.join(', ')}.${hint}`;
+};
+
+const duplicateOf = (type: DraftType, body: Data) =>
+	findDuplicateDraft(type, body.title as string, body.activityUrl as string, body.activityDate as string);
+
+/** The full-screen path: the intro, one form, then a summary line. */
+const addWithForm = async (opts: AddOptions, json: Data | undefined) => {
+	const given = (opts.type ?? json?.type) as string | undefined;
+	if (given && !isDraftType(given)) fail(typeError(given));
+	// Flags and --json for every type, so whichever type is picked starts filled in.
+	const prefill = merge(
+		...DRAFT_TYPES.map((t) => merge(json ? fromJson(t, json) : {}, fromOptions(t, opts)))
+	);
+
+	await showIntro(true);
+	// Ask for a missing token now, inline, before the full-screen form takes over.
+	const client = opts.dryRun ? null : await createClient();
+	const unicode = supportsUnicode();
+	const result = await runForm({
+		mode: 'draft',
+		type: given as DraftType | undefined,
+		data: prefill,
+		dryRun: opts.dryRun,
+		unicode,
+		depth: logoDepth(process.env, unicode),
+		duplicate: (type, body) => {
+			const dup = duplicateOf(type, body);
+			return dup && !opts.force ? `You already sent this draft on ${dup.createdAt.slice(0, 10)} (id ${dup.id}).` : undefined;
+		},
+		submit: async (type, body) => {
+			const { id } = await client!.createDraft(type, body);
+			saveDraft({
+				id,
+				type,
+				title: body.title as string,
+				url: body.activityUrl as string | undefined,
+				date: body.activityDate as string | undefined,
+				createdAt: new Date().toISOString()
+			});
+			return { id };
+		}
+	});
+
+	if (result.status === 'cancelled') {
+		console.log(dim('Cancelled. Nothing sent.'));
+		return;
+	}
+	if (result.status === 'error') throw result.error;
+	if (opts.dryRun || !result.outcome) {
+		console.log(JSON.stringify({ type: result.type, data: result.data }, null, 2));
+		console.log(dim('\nDry run: nothing was sent.'));
+		return;
+	}
+	console.log(green(`✔ Draft created: ${result.outcome.id}`));
+	console.log(dim(`Submit it at ${DRAFTS_URL}: Add New Activity, then Activity from Drafts.`));
+};
+
 export const add = async (opts: AddOptions) => {
 	const interactive = isInteractive(opts);
 	const json = opts.json ? parseJson(opts.json) : undefined;
+	if (interactive && canAnimate({ interactive, animation: opts.animation })) return addWithForm(opts, json);
+	// From here on: 0.1.0's prompts (or -x), byte for byte.
 
 	if (interactive) {
 		banner();

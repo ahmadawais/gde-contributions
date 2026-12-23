@@ -70,6 +70,7 @@ fieldOptions(
 		.option('--dry-run', 'validate and print the request without sending it')
 		.option('--force', 'send even if this draft was already sent')
 		.option('-x, --no-interactive', 'never prompt')
+		.option('--no-animation', 'disable animations and the full-screen screens (or set GDEC_NO_ANIMATION=1)')
 ).action(
 	run(async (opts) => {
 		if (opts.public) opts.private = false;
@@ -87,6 +88,7 @@ program
 	.option('--force', 'send entries that look already sent or submitted')
 	.option('--no-remote-check', 'skip checking your submitted activities for duplicates')
 	.option('-x, --no-interactive', 'never prompt')
+	.option('--no-animation', 'disable animations and the progress view (or set GDEC_NO_ANIMATION=1)')
 	.action(
 		run(async (file, opts) => {
 			const { batch } = await import('./commands/batch.js');
@@ -97,7 +99,7 @@ program
 program
 	.command('list')
 	.alias('ls')
-	.description('List your submitted activities')
+	.description('List your submitted activities (full screen in a terminal)')
 	.option('-t, --type <type>', 'only this activity type')
 	.option('--from <date>', 'submitted on or after (2026-01-31 or ISO time)')
 	.option('--to <date>', 'submitted before')
@@ -107,10 +109,27 @@ program
 	.option('--size <n>', 'page size, 1 to 100')
 	.option('--archived', 'include archived activities')
 	.option('--json', 'print raw JSON')
+	.option('-x, --no-interactive', 'print a table instead of the full-screen browser')
+	.option('--no-animation', 'disable animations and the full-screen browser (or set GDEC_NO_ANIMATION=1)')
 	.action(
 		run(async (opts) => {
 			const { list } = await import('./commands/list.js');
 			await list(opts);
+		})
+	);
+
+program
+	.command('stats')
+	.alias('s')
+	.description('Your year in review: activities by type and month, and their reach')
+	.option('-y, --year <year>', 'year to review (YYYY, default: this year)')
+	.option('--json', 'print the stats as JSON')
+	.option('-x, --no-interactive', 'print the panel without animation')
+	.option('--no-animation', 'disable animations (or set GDEC_NO_ANIMATION=1)')
+	.action(
+		run(async (opts) => {
+			const { stats } = await import('./commands/stats.js');
+			await stats(opts);
 		})
 	);
 
@@ -135,6 +154,7 @@ fieldOptions(
 		.option('--dry-run', 'validate and print the request without sending it')
 		.option('-y, --yes', 'skip the confirmation')
 		.option('-x, --no-interactive', 'never prompt')
+		.option('--no-animation', 'disable animations and the full-screen form (or set GDEC_NO_ANIMATION=1)')
 ).action(
 	run(async (id, opts) => {
 		if (opts.public) opts.private = false;

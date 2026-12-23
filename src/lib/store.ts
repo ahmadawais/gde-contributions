@@ -4,7 +4,11 @@ import type { DraftType } from './schema.js';
 export const TOKEN_KEY = 'AdvocuAccessToken';
 const DRAFTS_KEY = 'drafts';
 
-export const config = new Conf({ projectName: 'gde-contributions' });
+// GDEC_CONFIG_DIR keeps tests and screenshots away from the real config (and its token).
+export const config = new Conf({
+	projectName: 'gde-contributions',
+	...(process.env.GDEC_CONFIG_DIR ? { cwd: process.env.GDEC_CONFIG_DIR } : {})
+});
 
 /** Advocu has no endpoint to list drafts, so the CLI keeps its own record of drafts it created. */
 export interface DraftRecord {

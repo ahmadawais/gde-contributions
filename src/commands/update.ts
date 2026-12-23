@@ -7,7 +7,10 @@ import { activityTitle, blue, dim, fail, green, printData } from '../lib/output.
 import { guard, promptChanges } from '../lib/prompts.js';
 import { isDraftType, type DraftType } from '../lib/schema.js';
 import { isInteractive } from './add.js';
-import { fetchActivities } from './list.js';
+import { fetchActivities, fetchWithIntro } from './list.js';
+import { runForm } from '../ui/add-form.js';
+import { logoDepth } from '../ui/logo.js';
+import { canAnimate, supportsUnicode } from '../ui/motion.js';
 
 export interface UpdateOptions extends Record<string, unknown> {
 	type?: string;
@@ -15,17 +18,30 @@ export interface UpdateOptions extends Record<string, unknown> {
 	dryRun?: boolean;
 	yes?: boolean;
 	interactive?: boolean;
+	animation?: boolean;
 }
 
 export const update = async (id: string | undefined, opts: UpdateOptions) => {
 	const interactive = isInteractive(opts);
-	if (interactive) {
+	const rich = interactive && canAnimate({ interactive, animation: opts.animation });
+	if (interactive && !rich) {
 		banner();
 		clack.intro(blue('UPDATE A GDE ACTIVITY'));
 	}
 
-	const all = await fetchActivities({ json: true });
+	const all = rich ? await fetchWithIntro({}) : await fetchActivities({ json: true });
 	const editable = all.filter((a) => isDraftType(a.type));
+
+	if (!id && rich) {
+		if (!editable.length) fail('No activities you can edit.');
+		const { pickActivity } = await import('../ui/list-browser.js');
+		const picked = await pickActivity(all);
+		if (!picked) {
+			console.log(dim('Cancelled. Nothing sent.'));
+			return;
+		}
+		id = picked.activityId;
+	}
 
 	if (!id) {
 		if (!interactive) fail('Give the activity id: gdec update <id>. Find it with: gdec list');
@@ -61,6 +77,37 @@ export const update = async (id: string | undefined, opts: UpdateOptions) => {
 		}
 	}
 	let changes = merge(json ? fromJson(type, json) : {}, fromOptions(type, opts));
+
+	if (!Object.keys(changes).length && rich) {
+		const unicode = supportsUnicode();
+		const result = await runForm({
+			mode: 'update',
+			type,
+			data: activity!.data,
+			activity: { id: id!, title: activityTitle(activity!) },
+			eventFormat: activity!.data.eventFormat as string | undefined,
+			dryRun: opts.dryRun,
+			unicode,
+			depth: logoDepth(process.env, unicode),
+			submit: async (_type, data) => {
+				const client = await createClient();
+				await client.updateActivity(id!, data);
+				return { id: id! };
+			}
+		});
+		if (result.status === 'cancelled') {
+			console.log(dim('Cancelled. Nothing sent.'));
+			return;
+		}
+		if (result.status === 'error') throw result.error;
+		if (!result.outcome) {
+			console.log(JSON.stringify({ activityId: id, data: result.data }, null, 2));
+			console.log(dim('\nDry run: nothing was sent.'));
+			return;
+		}
+		console.log(green(`✔ Updated ${id}`));
+		return;
+	}
 
 	if (!Object.keys(changes).length) {
 		if (!interactive) fail(`Nothing to change. Pass field flags (see: gdec types ${type}) or --json.`);
