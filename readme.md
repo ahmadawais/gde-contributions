@@ -1,220 +1,163 @@
 <h4 align="center">
-    <a href="https://nodecli.com/?utm_source=FOSS&utm_medium=FOSS&utm_campaign=gde-contributions">
+    <a href="https://github.com/ahmadawais/gde-contributions">
         <img src="https://github.com/ahmadawais/gde-contributions/blob/main/image.png?raw=true" alt="gde-contributions" />
 </a>
 <br>
 <br>
 
-Log your Google Developer Expert (GDE) Contributions to Advocu with the ease of a command line CLI.
+Log your Google Developer Expert (GDE) contributions to Advocu from the command line.
 
 <br>
 
-[![DOWNLOADS](https://img.shields.io/npm/dt/gde-contributions?style=for-the-badge&label=Downloads&colorA=191D20&colorB=4286F4)](https://www.npmjs.com/package/gde-contributions) [![Learn Node.js CLI Automation](https://img.shields.io/badge/-NodeCLI.com%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=0B9D58)](https://nodecli.com/?utm_source=GitHubFOSS) [![Follow @_ahmadawais on X](https://img.shields.io/badge/FOLLOW%20@_ahmadawais%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=F2B400)](https://x.com/_ahmadawais/)
+[![DOWNLOADS](https://img.shields.io/npm/dt/gde-contributions?style=for-the-badge&label=Downloads&colorA=191D20&colorB=4286F4)](https://www.npmjs.com/package/gde-contributions) [![Follow @MrAhmadAwais on X](https://img.shields.io/badge/FOLLOW%20@MrAhmadAwais%20%E2%86%92-gray.svg?style=for-the-badge&label=Downloads&colorA=191D20&colorB=F2B400)](https://x.com/MrAhmadAwais)
 
 </h4>
 
 <br>
 
-## Features
+# CLI: gde-contributions `gdec`
 
-- 🚀 Interactive CLI for submitting GDE activities to Advocu
-- 📝 Support for all GDE activity types:
-  - Content Creation (Articles, Videos, Podcasts, etc.)
-  - Public Speaking (Talks, Presentations)
-  - Workshops (Training Sessions)
-  - Mentoring
-  - Product Feedback
-  - Interaction with Googlers
-  - Stories (Success Stories, Case Studies)
-- 🔐 Secure token-based authentication
-- 💻 Both interactive and CLI modes
-- 🎨 Beautiful terminal UI with clack prompts
+Covers every endpoint of the [Advocu Personal API](https://app.advocu.com/settings/integrations/personal-api).
 
-## Installation
+- 📝 Create drafts of all 7 activity types, interactively or with flags
+- 🏷️ Pick from the 86 current tags, with any case or spacing
+- 📚 Batch create drafts from a JSON file, skipping ones already sent
+- 🗃️ List and search your submitted activities, or print them as JSON
+- ✏️ Update a submitted activity: pick fields, or pass flags
+- 🔎 See every field, flag and allowed value with `gdec types`
+- ⏱️ Stays under Advocu's 60 requests a minute and retries on 429
 
-```bash
+<br>
+
+[![📟](https://raw.githubusercontent.com/ahmadawais/stuff/master/images/git/install.png)][repo]
+
+## Install
+
+```sh
 npm install -g gde-contributions
 ```
 
-Or use with pnpm:
+Then save your token from [Advocu settings, Personal API](https://app.advocu.com/settings/integrations/personal-api):
 
-```bash
-pnpm add -g gde-contributions
+```sh
+gdec login
 ```
+
+For CI, set `ADVOCU_TOKEN` instead.
+
+<br>
+
+[![⚙️](https://raw.githubusercontent.com/ahmadawais/stuff/master/images/git/usage.png)][repo]
 
 ## Usage
 
-### Interactive Mode (Recommended)
+### Add a draft
 
-Simply run the command and follow the prompts:
+Run `gdec` (or `gdec add`) and answer the prompts. Flags you pass are not asked again.
 
-```bash
-gde-contributions add
-# or use the short alias
-gdec add
+```sh
+gdec add -x \
+  --type public-speaking \
+  --title "Building agents with Gemini" \
+  --date 2026-10-01 \
+  --event-format In-Person --country "United States" --city "Las Vegas" \
+  --attendees 500 \
+  --url https://example.com/talk \
+  --tags "AI - Gemini, Build with AI"
 ```
 
-### CLI Mode
+- `-x` never prompts, for scripts.
+- `--dry-run` validates and prints the request without sending it.
+- `--json '{...}'` passes the whole draft at once.
 
-You can also use CLI flags for automation:
+Advocu's API only creates drafts. Submit them at [app.advocu.com/activities](https://app.advocu.com/activities) under My activities.
 
-```bash
-gde-contributions add \
-  --type content-creation \
-  --title "My Awesome Article" \
-  --description "A comprehensive guide to..." \
-  --date 2024-01-15 \
-  --content-type Articles \
-  --url https://example.com/article \
-  --readers 5000 \
-  --no-interactive
+### Batch add
+
+```json
+[
+  { "type": "content-creation", "title": "My article", "contentType": "Articles", "url": "https://example.com", "readers": 1200, "date": "2026-03-01", "tags": ["AI - Gemini"] },
+  { "type": "workshop", "title": "Firebase workshop", "eventFormat": "Virtual", "attendees": 80, "date": "2026-04-12" }
+]
 ```
 
-## Activity Types
-
-### Content Creation
-Submit articles, videos, podcasts, books, demos, and more.
-
-```bash
-gdec add --type content-creation
+```sh
+gdec batch talks.json --dry-run   # check everything first
+gdec batch talks.json             # asks once, then sends
 ```
 
-### Public Speaking
-Log your conference talks and presentations.
+- Entries can use the flag names (`url`, `readers`, `date`) or the API shape (`activityUrl`, `metrics.readers`, `activityDate`).
+- Every entry is validated before anything is sent.
+- Entries already sent from this machine, or already submitted, are skipped. `--force` sends them anyway.
+- Results are saved next to the file as `talks.results.json`.
 
-```bash
-gdec add --type public-speaking
+### List, show and update
+
+```sh
+gdec list                          # all submitted activities
+gdec list --type public-speaking --from 2026-01-01
+gdec list -q gemini --json
+gdec show <id>
+gdec update                        # pick an activity and fields
+gdec update <id> --tags "AI - Gemini, Open Source" --attendees 650
 ```
 
-### Workshop
-Record training sessions and workshops.
+GitHub repository and YouTube video activities are read only. Add them with the GitHub and YouTube buttons in Advocu.
 
-```bash
-gdec add --type workshop
+### Reference
+
+```sh
+gdec types                         # fields, flags and values for every type
+gdec types stories
+gdec tags -q firebase
+gdec drafts                        # drafts this CLI created
 ```
 
-### Mentoring
-Track your mentoring activities.
+<br>
 
-```bash
-gdec add --type mentoring
-```
-
-### Product Feedback
-Submit product feedback, bug reports, and feature requests.
-
-```bash
-gdec add --type product-feedback-given
-```
-
-### Interaction with Googlers
-Log your interactions with Google employees.
-
-```bash
-gdec add --type interaction-with-googlers
-```
-
-### Stories
-Share success stories and case studies.
-
-```bash
-gdec add --type stories
-```
-
-## Authentication
-
-On first run, you'll be prompted to enter your Advocu access token. Get your token from [advocu.com](https://advocu.com).
-
-The token is securely stored locally and reused for future submissions.
+[![📃](https://raw.githubusercontent.com/ahmadawais/stuff/master/images/git/options.png)][repo]
 
 ## Commands
 
-### Add a Contribution
+| Command | Does |
+| --- | --- |
+| `add`, `a` | Create a draft |
+| `batch <file>`, `b` | Create drafts from a JSON file |
+| `list`, `ls` | List submitted activities |
+| `show <id>` | Show one activity |
+| `update [id]`, `u` | Update a submitted activity |
+| `drafts` | Drafts this CLI created |
+| `tags` | Valid tags |
+| `types [type]` | Fields and allowed values |
+| `remove`, `r` | How to delete (the API has no delete) |
+| `login`, `logout`, `config` | Manage your token |
 
-```bash
-gde-contributions add [options]
-# or
-gdec a [options]
-```
+Run `gdec <command> --help` for every flag.
 
-**Options:**
-- `-t, --type <type>` - Activity type
-- `-T, --title <title>` - Contribution title
-- `-D, --description <description>` - Contribution description
-- `-d, --date <date>` - Contribution date (YYYY-MM-DD)
-- `-u, --url <url>` - Contribution URL
-- `-c, --content-type <contentType>` - Content type (for content-creation)
-- `-e, --event-format <eventFormat>` - Event format (Virtual, In-Person, Hybrid)
-- `-C, --country <country>` - Country (for in-person/hybrid events)
-- `-i, --in-person-attendees <number>` - In-person attendees
-- `-a, --attendees <number>` - Total attendees
-- `-r, --readers <number>` - Number of readers
-- `-s, --time-spent <number>` - Time spent in minutes
-- `-x, --no-interactive` - Disable interactive mode
+<br>
 
-### Remove a Contribution
+[![📝](https://raw.githubusercontent.com/ahmadawais/stuff/master/images/git/log.png)](changelog.md)
 
-```bash
-gde-contributions remove
-# or
-gdec r
-```
+## Changelog
 
-Note: The Advocu API currently does not support removing contributions via API. Please visit [advocu.com](https://advocu.com) to manage your contributions.
+[❯ Read the changelog here →](changelog.md)
 
-### Version
+<small>_Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Up to 0.0.5 they used [Emoji-log](https://github.com/ahmadawais/Emoji-Log)._</small>
 
-```bash
-gde-contributions -v
-# or
-gdec --version
-```
+<br>
 
-### Help
-
-```bash
-gde-contributions -h
-# or
-gdec --help
-```
-
-## Development
-
-### Setup
-
-```bash
-git clone <repository-url>
-cd gde-contributions
-pnpm install
-```
-
-### Build
-
-```bash
-pnpm build
-```
-
-### Development Mode
-
-```bash
-pnpm dev
-```
-
-### Test Locally
-
-```bash
-pnpm build
-npm link
-```
+[![📃](https://raw.githubusercontent.com/ahmadawais/stuff/master/images/git/license.png)][repo]
 
 ## License
 
-MIT © Ahmad Awais
+- MIT © [Ahmad Awais](https://x.com/MrAhmadAwais).
 
-## Author
+<br>
 
-**Ahmad Awais** ([@_AhmadAwais](https://twitter.com/_AhmadAwais))
+[![🙌](https://raw.githubusercontent.com/ahmadawais/stuff/master/images/git/connect.png)][repo]
 
----
+## Connect
 
-Built with 💜 for the GDE community.
+[![GitHub @AhmadAwais](https://img.shields.io/badge/GITHUB-gray.svg?colorB=191D20&style=for-the-badge)](https://github.com/ahmadawais) [![X @MrAhmadAwais](https://img.shields.io/badge/X-gray.svg?colorB=191D20&style=for-the-badge)](https://x.com/MrAhmadAwais) [![YouTube AhmadAwais](https://img.shields.io/badge/YOUTUBE-gray.svg?colorB=191D20&style=for-the-badge)](https://www.youtube.com/AhmadAwais) [![Blog: AhmadAwais.com](https://img.shields.io/badge/MY%20BLOG-gray.svg?colorB=191D20&style=for-the-badge)](https://AhmadAwais.com/) [![LinkedIn @MrAhmadAwais](https://img.shields.io/badge/LINKEDIN-gray.svg?colorB=191D20&style=for-the-badge)](https://www.linkedin.com/in/MrAhmadAwais/)
+
+[repo]: https://github.com/AhmadAwais/gde-contributions
